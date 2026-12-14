@@ -1,0 +1,21 @@
+#BlueJ class context
+comment0.target=GUIEtkinlik
+comment1.params=p_etkinlikController\ p_kullaniciController
+comment1.target=GUIEtkinlik(EtkinlikController,\ KullaniciController)
+comment2.params=
+comment2.target=void\ start()
+comment3.params=p_kullaniciAdi\ p_adiSoyadi\ p_rol
+comment3.target=void\ kimlikDogrulamaBasarili(java.lang.String,\ java.lang.String,\ int)
+comment4.params=p_mesaj\ p_isLoginComponent
+comment4.target=void\ bilgiMesajiniGoster(java.lang.String,\ boolean)
+comment5.params=p_mesaj\ p_isLoginComponent
+comment5.target=void\ hataMesajiniGoster(java.lang.String,\ boolean)
+comment6.params=kullaniciAdi
+comment6.target=void\ setKullaniciAdi(java.lang.String)
+comment7.params=adiSoyadi
+comment7.target=void\ setAdiSoyadi(java.lang.String)
+comment8.params=rol
+comment8.target=void\ setRol(int)
+comment9.params=
+comment9.target=void\ logout()
+numComments=10

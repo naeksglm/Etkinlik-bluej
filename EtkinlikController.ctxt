@@ -1,0 +1,27 @@
+#BlueJ class context
+comment0.target=EtkinlikController
+comment1.params=
+comment1.target=EtkinlikController()
+comment10.params=p_etkinlikId
+comment10.target=java.lang.String[][]\ katilimciListesi(java.lang.String)
+comment11.params=p_list
+comment11.target=java.lang.String[][]\ diziyeCevirKullanici(java.util.ArrayList)
+comment12.params=p_list
+comment12.target=java.lang.String[][]\ diziyeCevir(java.util.ArrayList)
+comment2.params=p_baslangic\ p_bitis
+comment2.target=java.lang.String[][]\ etkinlikListele(java.lang.String,\ java.lang.String)
+comment3.params=p_baslangic\ p_bitis\ p_kullaniciAdi
+comment3.target=java.lang.String[][]\ kayitliOldugumEtkinlikler(java.lang.String,\ java.lang.String,\ java.lang.String)
+comment4.params=p_baslangic\ p_bitis\ p_kullaniciAdi
+comment4.target=java.lang.String[][]\ kayitliOlmadigimEtkinlikler(java.lang.String,\ java.lang.String,\ java.lang.String)
+comment5.params=p_etkinlikAdi\ p_etkinlikYeri\ p_etkinlikZamani\ p_etkinlikSuresiDakika
+comment5.target=void\ etkinlikKaydet(java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String)
+comment6.params=p_etkinlikId
+comment6.target=void\ etkinlikSil(java.lang.String)
+comment7.params=p_etkinlikId\ p_etkinlikAdi\ p_etkinlikYeri\ p_etkinlikZamani\ p_etkinlikSuresiDakika
+comment7.target=void\ etkinlikGuncelle(java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String)
+comment8.params=p_etkinlikId\ p_kullaniciAdi
+comment8.target=void\ etkinligeKayitOl(java.lang.String,\ java.lang.String)
+comment9.params=p_etkinlikId\ p_kullaniciAdi
+comment9.target=void\ etkinliktenCik(java.lang.String,\ java.lang.String)
+numComments=13

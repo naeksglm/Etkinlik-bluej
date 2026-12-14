@@ -1,0 +1,27 @@
+#BlueJ class context
+comment0.target=KullaniciModel
+comment1.params=p_kullaniciAdi\ p_adi\ p_soyadi\ p_sifre\ p_rol
+comment1.target=KullaniciModel(java.lang.String,\ java.lang.String,\ java.lang.String,\ java.lang.String,\ int)
+comment10.params=p_kullaniciModel
+comment10.target=void\ sil(KullaniciModel)
+comment11.params=
+comment11.target=java.util.ArrayList\ sorgula()
+comment12.params=p_kullaniciAdi
+comment12.target=KullaniciModel\ sorgula(java.lang.String)
+comment2.params=
+comment2.target=java.lang.String\ getModelName()
+comment3.params=
+comment3.target=int\ getRol()
+comment4.params=rol
+comment4.target=void\ setRol(int)
+comment5.params=
+comment5.target=java.lang.String\ getKullaniciAdi()
+comment6.params=
+comment6.target=java.lang.String\ getAdi()
+comment7.params=
+comment7.target=java.lang.String\ getSoyadi()
+comment8.params=
+comment8.target=java.lang.String\ getSifre()
+comment9.params=p_kullaniciModel
+comment9.target=void\ ekle(KullaniciModel)
+numComments=13

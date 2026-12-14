@@ -1,0 +1,17 @@
+#BlueJ class context
+comment0.target=AnaFrame
+comment1.params=p_guiEtkinlik\ p_kullaniciAdi\ p_adiSoyadi\ p_rol
+comment1.target=AnaFrame(GUIEtkinlik,\ java.lang.String,\ java.lang.String,\ int)
+comment2.params=
+comment2.target=void\ start()
+comment3.params=
+comment3.target=void\ ekranlariHazirla()
+comment4.params=p_panel\ p_adet
+comment4.target=void\ bosHucreEkle(javax.swing.JPanel,\ int)
+comment5.params=
+comment5.target=void\ menuBarHazirla()
+comment6.params=p_acilacakEkran
+comment6.target=void\ menuAc(javax.swing.JPanel)
+comment7.params=
+comment7.target=java.lang.String\ rolAdi()
+numComments=8
