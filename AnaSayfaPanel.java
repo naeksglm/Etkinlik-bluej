@@ -12,7 +12,7 @@ public class AnaSayfaPanel extends JPanel {
         setLayout(new GridLayout(4,1));
 
         //Baslik
-        JLabel l_baslik= new JLabel("Etkinlik YÃ¶netim Sistemi",SwingConstants.CENTER);
+        JLabel l_baslik= new JLabel("Etkinlik Yönetim Sistemi",SwingConstants.CENTER);
         l_baslik.setFont(new Font("Arial", Font.BOLD, 36));
         l_baslik.setBackground(Color.BLUE);
         l_baslik.setOpaque(true);
@@ -20,7 +20,7 @@ public class AnaSayfaPanel extends JPanel {
         add(l_baslik);
 
         //Hosgeldiniz
-        JLabel l_Hosgeldiniz = new JLabel("HoÅŸgeldiniz SayÄ±n "+p_anaFrame.v_adiSoyadi,SwingConstants.CENTER);
+        JLabel l_Hosgeldiniz = new JLabel("Hoþgeldiniz Sayýn "+p_anaFrame.v_adiSoyadi,SwingConstants.CENTER);
         l_Hosgeldiniz.setFont(new Font("Tahoma", Font.BOLD, 24));
         add(l_Hosgeldiniz);
 

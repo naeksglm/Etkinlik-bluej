@@ -58,20 +58,20 @@ public class EtkinlikController {
     public void etkinligeKayitOl(String p_etkinlikId, String p_kullaniciAdi) throws Exception{
         KullaniciModel k = KullaniciModel.sorgula(p_kullaniciAdi);
         if(k==null)
-            throw new Exception("KullanÄ±cÄ± sistemde tanÄ±mlÄ± deÄŸil");
+            throw new Exception("Kullanýcý sistemde tanýmlý deðil");
         EtkinlikModel e = EtkinlikModel.sorgula(Integer.parseInt(p_etkinlikId));
         if(e==null)
-            throw new Exception("Etkinlik sistemde tanÄ±mlÄ± deÄŸil");
+            throw new Exception("Etkinlik sistemde tanýmlý deðil");
         e.katilimciEkle(k);
     }
 
     public void etkinliktenCik(String p_etkinlikId, String p_kullaniciAdi) throws Exception{
         KullaniciModel k = KullaniciModel.sorgula(p_kullaniciAdi);
         if(k==null)
-            throw new Exception("KullanÄ±cÄ± sistemde tanÄ±mlÄ± deÄŸil");
+            throw new Exception("Kullanýcý sistemde tanýmlý deðil");
         EtkinlikModel e = EtkinlikModel.sorgula(Integer.parseInt(p_etkinlikId));
         if(e==null)
-            throw new Exception("Etkinlik sistemde tanÄ±mlÄ± deÄŸil");
+            throw new Exception("Etkinlik sistemde tanýmlý deðil");
         e.katilimciSil(p_kullaniciAdi);
     }
 
@@ -103,5 +103,97 @@ public class EtkinlikController {
             returnArray[i][4]=String.valueOf(e.getEtkinlikSuresiDakika());
         }
         return returnArray;
+    }
+    
+    public void yeniKullaniciKaydet(KullaniciModel p_kullaniciModel) throws Exception {
+        KullaniciModel.ekle(p_kullaniciModel);
+    }
+
+    public boolean kimlikDogrula(String p_kullaniciAdi, String p_sifre) {
+        KullaniciModel kullaniciModel = KullaniciModel.sorgula(p_kullaniciAdi);
+        if(kullaniciModel==null) return false;
+        if(kullaniciModel.getSifre().equals(p_sifre)){
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    public String adiSoyadi(String p_kullaniciAdi){
+        KullaniciModel kullaniciModel= KullaniciModel.sorgula(p_kullaniciAdi);
+        return kullaniciModel.getAdi()+" "+kullaniciModel.getSoyadi();
+    }
+
+    public int rolu(String p_kullaniciAdi){
+        KullaniciModel kullaniciModel= KullaniciModel.sorgula(p_kullaniciAdi);
+        return kullaniciModel.getRol();
+    }
+    
+    
+    
+    // Uygulama Baþlatma
+    
+    public static void main(String[] args) {
+
+        //Controller ve Model
+        EtkinlikController etkinlikController = new EtkinlikController();
+        
+
+        //View
+        new GUIEtkinlik(etkinlikController).start();
+
+        //Baslangic icin Verilerin Girilmesi
+        try {
+            kullaniciVerileriniGir();
+            etkinlikVerileriniGir();
+            etkinliklereKayitYaptir(etkinlikController);
+        } catch (Exception e) {
+            System.err.println("Veriler yüklenirken hata oluþtu:"+e);
+            e.printStackTrace();
+        }
+
+
+
+    }
+
+    private static void kullaniciVerileriniGir() throws Exception{
+        KullaniciModel.ekle(new KullaniciModel("admin","admin","admin","admin",GUIEtkinlik.ROL_YONETICI));
+        KullaniciModel.ekle(new KullaniciModel("kerems","Kerem","Saðlam","ybs2026",GUIEtkinlik.ROL_OGRENCI));
+        KullaniciModel.ekle(new KullaniciModel("muratp","Murat Paþa","Uysal","ybs2026",GUIEtkinlik.ROL_PERSONEL));
+        KullaniciModel.ekle(new KullaniciModel("a","Ali","Saðlam","a",GUIEtkinlik.ROL_YONETICI));
+        KullaniciModel.ekle(new KullaniciModel("b","b","b","b",GUIEtkinlik.ROL_OGRENCI));
+    }
+
+    private static void etkinlikVerileriniGir() throws Exception{
+        EtkinlikModel.ekle(new EtkinlikModel("Etkinlik-1","Ankara",rastgeleZaman(),rastgeleSure()));
+        EtkinlikModel.ekle(new EtkinlikModel("Etkinlik-2","Ýstanbul",rastgeleZaman(),rastgeleSure()));
+        EtkinlikModel.ekle(new EtkinlikModel("Etkinlik-3","Ýzmir",rastgeleZaman(),rastgeleSure()));
+        EtkinlikModel.ekle(new EtkinlikModel("Etkinlik-4","Adana",rastgeleZaman(),rastgeleSure()));
+        EtkinlikModel.ekle(new EtkinlikModel("Etkinlik-5","Antalya",rastgeleZaman(),rastgeleSure()));
+        EtkinlikModel.ekle(new EtkinlikModel("Etkinlik-6","Konya",rastgeleZaman(),rastgeleSure()));
+    }
+
+    private static void etkinliklereKayitYaptir(EtkinlikController etkinlikController) throws Exception{
+        for (int i = 6; i < 12; i++) {
+            etkinlikController.etkinligeKayitOl(i+"","admin");
+            etkinlikController.etkinligeKayitOl(i+"","kerems");
+            etkinlikController.etkinligeKayitOl(i+"","muratp");
+            if(i==6)etkinlikController.etkinligeKayitOl(i+"","a");
+            etkinlikController.etkinligeKayitOl(i+"","b");
+        }
+    }
+
+    private static Timestamp rastgeleZaman(){
+        // Eklenecek rastgele hafta sayýsý (0-52 arasý)
+        int haftaSayisi = (int)(Math.random()*52d);
+
+        // ?imdiki zamana belirlenen hafta sayýsý eklendikten sonra hesaplanan milisaniye cinsinden zaman bilgisi
+        long zamanMilisaniye = System.currentTimeMillis() + (1000L*60*60*24*haftaSayisi) ;
+        return new Timestamp(zamanMilisaniye);
+    }
+
+    private static int rastgeleSure(){
+        // Hesaplanan rastgele süre (0-180 dk arasý)
+        return (int)(Math.random()*180);
     }
 }

@@ -19,7 +19,7 @@ public class KullaniciModel extends ModelAbstract{
 
     @Override
     public String getModelName() {
-        return "KullanÄ±cÄ± Modeli";
+        return "Kullanýcý Modeli";
     }
 
     public int getRol() {
@@ -52,14 +52,14 @@ public class KullaniciModel extends ModelAbstract{
     public static void ekle(KullaniciModel p_kullaniciModel) throws Exception{
         KullaniciModel k2 = sorgula(p_kullaniciModel.getKullaniciAdi());
         if(k2 != null)
-            throw new Exception(p_kullaniciModel.getKullaniciAdi()+" TC nolu kullanici sistemde zaten tanÄ±mlÄ±.");
+            throw new Exception(p_kullaniciModel.getKullaniciAdi()+" TC nolu kullanici sistemde zaten tanýmlý.");
         data.add(p_kullaniciModel);
     }
 
     public static void sil(KullaniciModel p_kullaniciModel) throws Exception{
         KullaniciModel k2 = sorgula(p_kullaniciModel.getKullaniciAdi());
         if(k2 == null)
-            throw new Exception(p_kullaniciModel.getKullaniciAdi()+" TC nolu kullanici sistemde tanÄ±mlÄ± deÄŸil.");
+            throw new Exception(p_kullaniciModel.getKullaniciAdi()+" TC nolu kullanici sistemde tanýmlý deðil.");
         data.remove(p_kullaniciModel);
     }
 

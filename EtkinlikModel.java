@@ -69,7 +69,7 @@ public class EtkinlikModel  extends ModelAbstract {
 
     public void katilimciEkle(KullaniciModel kullaniciModel) throws Exception{
         if(kullaniciKatilimciListesindeVarMi(kullaniciModel))
-            throw new Exception(kullaniciModel.getAdi()+" "+kullaniciModel.getSoyadi()+" zaten etkinliÄŸe kayÄ±tlÄ±");
+            throw new Exception(kullaniciModel.getAdi()+" "+kullaniciModel.getSoyadi()+" zaten etkinliðe kayýtlý");
         this.katilimciListesi.add(kullaniciModel);
     }
 
@@ -80,7 +80,7 @@ public class EtkinlikModel  extends ModelAbstract {
                 return;
             }
         }
-        throw new Exception("Etkinlikte zaten kaydÄ±nÄ±z yok");
+        throw new Exception("Etkinlikte zaten kaydýnýz yok");
     }
 
     private boolean kullaniciKatilimciListesindeVarMi(KullaniciModel kullaniciModel){
@@ -98,7 +98,7 @@ public class EtkinlikModel  extends ModelAbstract {
     public static void ekle(EtkinlikModel p_etkinlikModel) throws Exception{
         for (EtkinlikModel e2 : data) {
             if(e2.getEtkinlikId()==p_etkinlikModel.getEtkinlikId()) {
-                throw new Exception(p_etkinlikModel.getEtkinlikId()+"+ nolu etkinlik zaten tanÄ±mlÄ±");
+                throw new Exception(p_etkinlikModel.getEtkinlikId()+"+ nolu etkinlik zaten tanýmlý");
             }
         }
         data.add(p_etkinlikModel);
@@ -110,7 +110,7 @@ public class EtkinlikModel  extends ModelAbstract {
                 data.set(data.indexOf(e2),p_etkinlikModel);
             }
         }
-        throw new Exception(p_etkinlikModel.getEtkinlikId()+"+ nolu etkinlik sistemde tanimli deÄŸil");
+        throw new Exception(p_etkinlikModel.getEtkinlikId()+"+ nolu etkinlik sistemde tanýmlý deðil");
     }
 
     public static void sil(EtkinlikModel p_etkinlikModel)  throws Exception {
@@ -120,7 +120,7 @@ public class EtkinlikModel  extends ModelAbstract {
                 return;
             }
         }
-        throw new Exception(p_etkinlikModel.getEtkinlikId()+"+ nolu etkinlik sistemde tanimli deÄŸil");
+        throw new Exception(p_etkinlikModel.getEtkinlikId()+"+ nolu etkinlik sistemde tanýmlý deðil");
     }
 
     public static ArrayList<EtkinlikModel> sorgula(Timestamp p_baslangic, Timestamp p_bitis){

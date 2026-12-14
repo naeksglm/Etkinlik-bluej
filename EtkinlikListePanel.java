@@ -60,7 +60,7 @@ public class EtkinlikListePanel extends JPanel {
     }
 
     private void tabloOlustur(){
-        String[] v_sutunlar = {"ID", "Etklinlik AdÄ±", "Yer", "Zaman", "SÃ¼re(dk)"};
+        String[] v_sutunlar = {"ID", "Etklinlik Adý", "Yer", "Zaman", "Süre(dk)"};
         v_model = new DefaultTableModel(v_sutunlar, 0){
             public boolean isCellEditable(int p_row, int p_column)
             {
@@ -75,15 +75,15 @@ public class EtkinlikListePanel extends JPanel {
     private void butonlariOlustur(){
         JPanel altPanel = new JPanel();
 
-        btn_EtkinligeKayitOl =new JButton("SeÃ§ilen EtkinliÄŸe KayÄ±t Ol");
+        btn_EtkinligeKayitOl =new JButton("Seçilen Etkinliðe Kayýt Ol");
         btn_EtkinligeKayitOl.addActionListener(new EtkintigeKayitOlmaOlayDinleyicisi());
-        btn_EtkinliktenCik =new JButton("SeÃ§ilen Etkinlikten Ã‡Ä±k");
+        btn_EtkinliktenCik =new JButton("Seçilen Etkinlikten Çýk");
         btn_EtkinliktenCik.addActionListener(new EtkinliktenCikOlayDinleyicisi());
-        btn_Kaydet=new JButton("SeÃ§ilen EtkinliÄŸi GÃ¼ncelle");
+        btn_Kaydet=new JButton("Seçilen Etkinliði Güncelle");
         btn_Kaydet.addActionListener(new EtkinlikGuncelleOlayDinleyicisi());
-        btn_Sil=new JButton("SeÃ§ilen EtkinliÄŸi Sil");
+        btn_Sil=new JButton("Seçilen Etkinliði Sil");
         btn_Sil.addActionListener(new EtkinlikSilOlayDinleyicisi());
-        btn_KatilimciListesi=new JButton("SeÃ§ilen EtkinliÄŸin KatÄ±lÄ±mcÄ± Listesini Bas");
+        btn_KatilimciListesi=new JButton("Seçilen Etkinliðin Katýlýmcý Listesini Bas");
         btn_KatilimciListesi.addActionListener(new KatilimciListesiOlayDinleyicisi());
 
         altPanel.add(btn_Sil);
@@ -99,14 +99,14 @@ public class EtkinlikListePanel extends JPanel {
         JPanel ustMainPanel = new JPanel();
         ustMainPanel.setLayout(new GridLayout(2,1));
 
-        l_title = new JLabel("BaÅŸlÄ±k",SwingConstants.CENTER);
+        l_title = new JLabel("Baþlýk",SwingConstants.CENTER);
         l_title.setFont( new Font("Arial", Font.BOLD, 20) );
         l_title.setForeground(Color.BLUE);
         ustMainPanel.add(l_title);
 
         JPanel ustPanel = new JPanel();
-        JLabel l_baslangic=new JLabel("BaÅŸlangÄ±Ã§(yyyy-aa-gg ss:dd):");
-        JLabel l_bitis=new JLabel("BitiÅŸ(yyyy-aa-gg ss:dd):");
+        JLabel l_baslangic=new JLabel("Baþlangýç(yyyy-aa-gg ss:dd):");
+        JLabel l_bitis=new JLabel("Bitiþ(yyyy-aa-gg ss:dd):");
         t_baslangic = new JTextField(16);
         t_bitis = new JTextField(16);
         JButton btn_sorgula= new JButton("Sorgula");
@@ -207,7 +207,7 @@ public class EtkinlikListePanel extends JPanel {
             int v_row = v_table.getSelectedRow();
 
             if (v_row == -1) {
-                v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("LÃ¼tfen KayÄ±t Olmak istediÄŸiniz etkinliÄŸi seÃ§iniz",false);
+                v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("Lütfen Kayýt Olmak istediðiniz etkinliði seçiniz",false);
                 return;
             }
 
@@ -216,7 +216,7 @@ public class EtkinlikListePanel extends JPanel {
             try {
                 v_anaFrame.v_guiEtkinlik.v_etkinlikController.etkinligeKayitOl(etkinlikId,v_anaFrame.v_kullaniciAdi);
                 tabloVerileriniGuncelle();
-                v_anaFrame.v_guiEtkinlik.bilgiMesajiniGoster("Etkinliðe kayýt iþlemi BAÞARILI",false);
+                v_anaFrame.v_guiEtkinlik.bilgiMesajiniGoster("Etkinliðe Kayýt iþlemi BAÞARILI",false);
             } catch (Exception ex) {
                 v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("Hata : "+ex,false);
             }
@@ -229,7 +229,7 @@ public class EtkinlikListePanel extends JPanel {
             int v_row = v_table.getSelectedRow();
 
             if (v_row == -1){
-                v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("LÃ¼tfen Ã‡Ä±kmak istediÄŸiniz etkinliÄŸi seÃ§iniz",false);
+                v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("Lütfen Çýkmak istediðiniz etkinliði seçiniz",false);
                 return;
             }
 
@@ -238,7 +238,7 @@ public class EtkinlikListePanel extends JPanel {
             try {
                 v_anaFrame.v_guiEtkinlik.v_etkinlikController.etkinliktenCik(etkinlikId,v_anaFrame.v_kullaniciAdi);
                 tabloVerileriniGuncelle();
-                v_anaFrame.v_guiEtkinlik.bilgiMesajiniGoster("Etkinlikten Ã§Ä±kÄ±ÅŸ iÅŸlemi BAÅ?ARILI",false);
+                v_anaFrame.v_guiEtkinlik.bilgiMesajiniGoster("Etkinlikten çýkýþ iþlemi BAÞARILI",false);
             } catch (Exception ex) {
                 v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("Hata : "+ex,false);
             }
@@ -252,7 +252,7 @@ public class EtkinlikListePanel extends JPanel {
             int v_row = v_table.getSelectedRow();
 
             if (v_row == -1){
-                v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("LÃ¼tfen gÃ¼ncellemek istediÄŸiniz etkinliÄŸi seÃ§iniz",false);
+                v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("Lütfen güncellemek istediðiniz etkinliði seçiniz",false);
                 return;
             }
 
@@ -266,7 +266,7 @@ public class EtkinlikListePanel extends JPanel {
             try {
                 v_anaFrame.v_guiEtkinlik.v_etkinlikController.etkinlikGuncelle(etkinlikId,etkinlikAdi,etkinlikYeri,etkinlikZamani,etkinlikSuresi);
                 tabloVerileriniGuncelle();
-                v_anaFrame.v_guiEtkinlik.bilgiMesajiniGoster("Etkinlik gÃ¼ncelleme iÅŸlemi BAÅ?ARILI",false);
+                v_anaFrame.v_guiEtkinlik.bilgiMesajiniGoster("Etkinlik güncelleme iþlemi BAÞARILI",false);
             } catch (Exception ex) {
                 v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("Hata : "+ex,false);
             }
@@ -280,7 +280,7 @@ public class EtkinlikListePanel extends JPanel {
             int v_row = v_table.getSelectedRow();
 
             if (v_row == -1){
-                v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("LÃ¼tfen silmek istediÄŸiniz etkinliÄŸi seÃ§iniz",false);
+                v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("Lütfen silmek istediðiniz etkinliði seçiniz",false);
                 return;
             }
 
@@ -289,7 +289,7 @@ public class EtkinlikListePanel extends JPanel {
             try {
                 v_anaFrame.v_guiEtkinlik.v_etkinlikController.etkinlikSil(etkinlikId);
                 tabloVerileriniGuncelle();
-                v_anaFrame.v_guiEtkinlik.bilgiMesajiniGoster("Etkinlik silme iÅŸlemi BAÅ?ARILI",false);
+                v_anaFrame.v_guiEtkinlik.bilgiMesajiniGoster("Etkinlik silme iþlemi BAÞARILI",false);
             } catch (Exception ex) {
                 v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("Hata : "+ex,false);
             }
@@ -303,7 +303,7 @@ public class EtkinlikListePanel extends JPanel {
             int v_row = v_table.getSelectedRow();
 
             if (v_row == -1){
-                v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("LÃ¼tfen etkinliÄŸi seÃ§iniz",false);
+                v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("Lütfen etkinliði seçiniz",false);
                 return;
             }
 
@@ -312,7 +312,8 @@ public class EtkinlikListePanel extends JPanel {
 
             try {
                 String[][] katilimciListesi=v_anaFrame.v_guiEtkinlik.v_etkinlikController.katilimciListesi(etkinlikId);
-                System.out.println(etkinlikAdi+" EtkinliÄŸi KatÄ±lÄ±mcÄ± Listesi:");
+                System.out.println("\n----------------------------------------------------");
+                System.out.println(etkinlikAdi+" Adlý Etkinliðin Katýlýmcý Listesi:");
                 System.out.println("----------------------------------------------------");
                 for (int i = 0; i < katilimciListesi.length; i++) {
                     System.out.print((i+1)+"-) ");
@@ -321,7 +322,7 @@ public class EtkinlikListePanel extends JPanel {
                     }
                     System.out.println();
                 }
-
+                System.out.println("----------------------------------------------------\n");
             } catch (Exception ex) {
                 v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("Hata : "+ex,false);
             }

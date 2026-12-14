@@ -25,10 +25,10 @@ public class EtkinlikKayitPanel extends JPanel {
     public void ekraniHazirla(){
         Font font = new Font("Arial", Font.BOLD, 14);
 
-        JLabel l_EtkinlikAdi = new JLabel("Etkinlik AdÄ± : ",SwingConstants.RIGHT);
+        JLabel l_EtkinlikAdi = new JLabel("Etkinlik Adý : ",SwingConstants.RIGHT);
         JLabel l_EtkinlikYeri = new JLabel("Etkinlik Yeri : ",SwingConstants.RIGHT);
         JLabel l_EtkinlikZamani = new JLabel("Etkinlik Zamani (yyyy-aa-gg ss:dd): ",SwingConstants.RIGHT);
-        JLabel l_EtkinlikSuresiDakika = new JLabel("Etkinlik SÃ¼resi(dk) : ",SwingConstants.RIGHT);
+        JLabel l_EtkinlikSuresiDakika = new JLabel("Etkinlik Süresi(dk) : ",SwingConstants.RIGHT);
         t_etkinlikAdi = new JTextField(30);
         t_etkinlikYeri = new JTextField(30);
         t_etkinlikZamani = new JTextField(30);
@@ -70,10 +70,10 @@ public class EtkinlikKayitPanel extends JPanel {
                         t_etkinlikZamani.getText(),
                         t_etkinlikSuresiDakika.getText()
                         );
-                v_anaFrame.v_guiEtkinlik.bilgiMesajiniGoster("KayÄ±t Ä°ÅŸlemi BaÅŸarÄ±lÄ±", false);
+                v_anaFrame.v_guiEtkinlik.bilgiMesajiniGoster("Kayýt Ýþlemi Baþarýlý", false);
                 reset();
             } catch (Exception ex) {
-                v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("KayÄ±t iÅŸlemi baÅŸarÄ±sÄ±z",false);
+                v_anaFrame.v_guiEtkinlik.hataMesajiniGoster("Kayýt iþlemi baþarýsýz",false);
             }
         }
     }

@@ -8,20 +8,19 @@ public class GUIEtkinlik {
 
 
     protected EtkinlikController v_etkinlikController;
-    protected KullaniciController v_kullaniciController;
+
 
 
     public static final int ROL_YONETICI=1;
     public static final int ROL_OGRENCI=2;
     public static final int ROL_PERSONEL=3;
 
-    protected static final String ROL_ADI_YONETICI="YÃ¶netici";
-    protected static final String ROL_ADI_OGRENCI="Ã–ÄŸrenci";
-    protected static final String ROL_ADI_PERSONEL="Ãœniversite Personeli";
+    protected static final String ROL_ADI_YONETICI="Yönetici";
+    protected static final String ROL_ADI_OGRENCI="Öðrenci";
+    protected static final String ROL_ADI_PERSONEL="Üniversite Personeli";
 
-    public GUIEtkinlik(EtkinlikController p_etkinlikController, KullaniciController p_kullaniciController){
+    public GUIEtkinlik(EtkinlikController p_etkinlikController){
         v_etkinlikController =p_etkinlikController;
-        v_kullaniciController =p_kullaniciController;
     }
 
     public void start(){

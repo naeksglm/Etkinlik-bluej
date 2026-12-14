@@ -26,7 +26,7 @@ public class AnaFrame extends JFrame {
         v_kullaniciAdi = p_kullaniciAdi;
         v_adiSoyadi = p_adiSoyadi;
         v_rol = p_rol;
-        setTitle("BaÅŸkent Ãœniversitesi Etkinlik Takip Sistemi ( "+p_adiSoyadi+" - "+rolAdi()+" )");
+        setTitle("Baþkent Üniversitesi Etkinlik Takip Sistemi ( "+p_adiSoyadi+" - "+rolAdi()+" )");
 
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -66,11 +66,11 @@ public class AnaFrame extends JFrame {
         mi_Anasayfa.addActionListener(new AnasayfaMenuOlayDinleyicisi());
 
         if(v_rol == GUIEtkinlik.ROL_YONETICI) {
-            JMenu m_YoneticiIslemleri = new JMenu("YÃ¶netici Ä°ÅŸlemleri");
+            JMenu m_YoneticiIslemleri = new JMenu("Yönetici Ýþlemleri");
 
-            JMenuItem mi_EtkinlikKayit = new JMenuItem("Yeni Etkinlik TanÄ±mlama");
-            JMenuItem mi_EtkinlikGuncellemeSilme = new JMenuItem("Etkinlik GÃ¼ncelleme / Silme");
-            JMenuItem mi_KatilimciListesi = new JMenuItem("KatÄ±lÄ±mcÄ± Listesi");
+            JMenuItem mi_EtkinlikKayit = new JMenuItem("Yeni Etkinlik Tanýmlama");
+            JMenuItem mi_EtkinlikGuncellemeSilme = new JMenuItem("Etkinlik Güncelleme / Silme");
+            JMenuItem mi_KatilimciListesi = new JMenuItem("Katýlýmcý Listesi");
 
             mi_EtkinlikKayit.addActionListener(new EtkinlikKayitMenuOlayDinleyicisi());
             mi_EtkinlikGuncellemeSilme.addActionListener(new EtkinlikGuncellemeSilmeMenuOlayDinleyicisi());
@@ -83,9 +83,9 @@ public class AnaFrame extends JFrame {
             menuBar.add(m_YoneticiIslemleri);
         }
 
-        JMenu m_KullaniciIslemleri = new JMenu("KullanÄ±cÄ± Ä°ÅŸlemleri");
-        JMenuItem mi_KayitliOldugumEtkinlikler = new JMenuItem("KayÄ±tlÄ± OlduÄŸum Etkinlikler");
-        JMenuItem mi_EtkinligeKayitOlma = new JMenuItem("EtkinliÄŸe KayÄ±t Ol");
+        JMenu m_KullaniciIslemleri = new JMenu("Kullanýcý Ýþlemleri");
+        JMenuItem mi_KayitliOldugumEtkinlikler = new JMenuItem("Kayýtlý Olduðum Etkinlikler");
+        JMenuItem mi_EtkinligeKayitOlma = new JMenuItem("Etkinliðe Kayýt Ol");
 
         mi_KayitliOldugumEtkinlikler.addActionListener(new KayitliOldugumEtkinliklerMenuOlayDinleyicisi());
         mi_EtkinligeKayitOlma.addActionListener(new EtkinligeKayitOlmaMenuOlayDinleyicisi());
@@ -145,7 +145,7 @@ public class AnaFrame extends JFrame {
             v_etkinlikListePanel.setKatilimciListesiBasma(false);
             v_etkinlikListePanel.tarihleriResetle();
             v_etkinlikListePanel.tabloVerileriniGuncelle();
-            v_etkinlikListePanel.setTitle("ETKÄ°NLÄ°K GÃœNCELLEME / SÄ°LME");
+            v_etkinlikListePanel.setTitle("ETKÝNLÝK GÜNCELLEME / SÝLME");
             menuAc(v_etkinlikListePanel);
         }
     }
@@ -173,7 +173,7 @@ public class AnaFrame extends JFrame {
             v_etkinlikListePanel.setKatilimciListesiBasma(false);
             v_etkinlikListePanel.tarihleriResetle();
             v_etkinlikListePanel.tabloVerileriniGuncelle();
-            v_etkinlikListePanel.setTitle("ETKÄ°NLÄ°Ä?E KAYIT OLMA");
+            v_etkinlikListePanel.setTitle("ETKÝNLÝÐE KAYIT OLMA");
             menuAc(v_etkinlikListePanel);
         }
     }
@@ -187,7 +187,7 @@ public class AnaFrame extends JFrame {
             v_etkinlikListePanel.setKatilimciListesiBasma(true);
             v_etkinlikListePanel.tarihleriResetle();
             v_etkinlikListePanel.tabloVerileriniGuncelle();
-            v_etkinlikListePanel.setTitle("KATILIMCI LÄ°STESÄ° ALMA");
+            v_etkinlikListePanel.setTitle("KATILIMCI LÝSTESÝ ALMA");
             menuAc(v_etkinlikListePanel);
         }
     }

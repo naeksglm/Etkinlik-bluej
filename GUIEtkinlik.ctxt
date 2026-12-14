@@ -1,7 +1,7 @@
 #BlueJ class context
 comment0.target=GUIEtkinlik
-comment1.params=p_etkinlikController\ p_kullaniciController
-comment1.target=GUIEtkinlik(EtkinlikController,\ KullaniciController)
+comment1.params=p_etkinlikController
+comment1.target=GUIEtkinlik(EtkinlikController)
 comment2.params=
 comment2.target=void\ start()
 comment3.params=p_kullaniciAdi\ p_adiSoyadi\ p_rol

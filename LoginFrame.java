@@ -11,7 +11,7 @@ public class LoginFrame extends JFrame {
     private final JPasswordField t_sifre = new JPasswordField(20);
 
     protected LoginFrame(GUIEtkinlik p_guiEtkinlik) throws HeadlessException {
-        super("BaÅŸkent Ãœniversitesi Etkinlik Takip Sistemi");
+        super("Baþkent Üniversitesi Etkinlik Takip Sistemi");
         v_guiEtkinlik =p_guiEtkinlik;
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(900, 580));
@@ -48,8 +48,8 @@ public class LoginFrame extends JFrame {
     private void kullaniciGirisiniHazirla(){
         JPanel p_kullaniciGiris = new JPanel(new GridLayout(3,2, 10, 10));
         p_kullaniciGiris.setPreferredSize(new Dimension(500,300));
-        JLabel l_kullaniciId = new JLabel("Kullanici ID : ",SwingConstants.RIGHT);
-        JLabel l_sifre = new JLabel("Å?ifre : ",SwingConstants.RIGHT);
+        JLabel l_kullaniciId = new JLabel("Kullanýcý ID : ",SwingConstants.RIGHT);
+        JLabel l_sifre = new JLabel("Þifre : ",SwingConstants.RIGHT);
 
         JButton b_giris = new JButton("Giriþ");
         b_giris.addActionListener(new GirisButtonOlayDinleyicisi());
@@ -69,7 +69,7 @@ public class LoginFrame extends JFrame {
         public void actionPerformed(ActionEvent p_actionEvent) {
             boolean kimlikDogrulamaBasarili=false;
             try {
-                kimlikDogrulamaBasarili= v_guiEtkinlik.v_kullaniciController.kimlikDogrula( t_kullaniciId.getText().trim(), new String(t_sifre.getPassword()));
+                kimlikDogrulamaBasarili= v_guiEtkinlik.v_etkinlikController.kimlikDogrula( t_kullaniciId.getText().trim(), new String(t_sifre.getPassword()));
             } catch (Exception ex) {
 
             }
@@ -77,11 +77,11 @@ public class LoginFrame extends JFrame {
             t_kullaniciId.setText("admin");*/
             if(kimlikDogrulamaBasarili){
                 String kullaniciAdi=t_kullaniciId.getText().trim();
-                String adiSoyadi= v_guiEtkinlik.v_kullaniciController.adiSoyadi(kullaniciAdi);
-                int rol= v_guiEtkinlik.v_kullaniciController.rolu(kullaniciAdi);
+                String adiSoyadi= v_guiEtkinlik.v_etkinlikController.adiSoyadi(kullaniciAdi);
+                int rol= v_guiEtkinlik.v_etkinlikController.rolu(kullaniciAdi);
                 v_guiEtkinlik.kimlikDogrulamaBasarili(kullaniciAdi,adiSoyadi,rol);
             }else{
-                v_guiEtkinlik.hataMesajiniGoster("KullanÄ±cÄ± adÄ± veya ÅŸifre yanlÄ±ÅŸ!",true);
+                v_guiEtkinlik.hataMesajiniGoster("Kullanýcý adý veya þifre yanlýþ!",true);
             }
         }
     }
